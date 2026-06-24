@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}charu-ai · Lineage Studio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <a class="brand" href="{{ url_for('index') }}">
+          <span class="brand-mark">charu-ai</span>
+          <span class="brand-sub">Lineage Studio</span>
+        </a>
+        <nav class="top-nav">
+          <a href="https://github.com/" target="_blank" rel="noreferrer noopener">GitHub</a>
+          <a href="#about-footer">About</a>
+        </nav>
+      </header>
+
+      {# Rail collapses into <details> on small screens via CSS. Same markup. #}
+      <details class="rail-wrapper" open>
+        <summary class="rail-summary">
+          <span>Reports</span>
+          <span class="rail-summary-caret" aria-hidden="true">›</span>
+        </summary>
+        <aside class="rail" aria-label="Past reports">
+          <a class="rail-new" href="{{ url_for('index') }}?new=1">+ New report</a>
+          <div class="rail-section-label">Past reports</div>
+          {% if past_reports %}
+            <ul class="rail-list">
+              {% for report in past_reports %}
+                <li>
+                  <a
+                    class="rail-item {% if active_report == report.name %}is-active{% endif %}"
+                    href="{{ url_for('view_report', name=report.name) }}"
+                  >
+                    <span class="rail-item-name">{{ report.name }}</span>
+                    <span class="rail-item-time">{{ report.relative_time }}</span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="rail-empty">No reports yet. Generate one to see it here.</p>
+          {% endif %}
+        </aside>
+      </details>
+
+      <main class="main">
+        {% block main %}{% endblock %}
+
+        <footer id="about-footer" class="about-footer">
+          <h3>About charu-ai · Lineage Studio</h3>
+          <p>
+            A lightweight tool for visualizing SQL lineage. Paste any query, get a
+            Mermaid diagram and a structured README that explains source tables,
+            CTEs, destinations, and business rules. Works with any SQL dialect — useful
+            for schema-migration audits, code reviews, and onboarding to unfamiliar pipelines.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

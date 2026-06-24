@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>q14_promotion_effect.sql — lineage</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0A0A0B; --surface: #121316; --border: #1F2024;
+      --text: #E6E7EA; --text-muted: #8A8C93; --accent: #7C5CFF;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 10; }
+    .title { font-weight: 600; font-size: 14px; }
+    .stats { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+    .controls { display: flex; gap: 6px; }
+    .controls button { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; min-width: 40px; }
+    .controls button:hover { border-color: var(--accent); color: var(--accent); }
+    .canvas { padding: 24px; overflow: auto; height: calc(100vh - 60px); }
+    .mermaid { transform-origin: top left; transition: transform 0.1s ease; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <div class="title">q14_promotion_effect.sql</div>
+      <div class="stats">2 source tables · 0 CTEs · LR layout</div>
+    </div>
+    <div class="controls">
+      <button onclick="zoomOut()" title="Zoom out">−</button>
+      <button onclick="resetZoom()" title="Reset zoom">100%</button>
+      <button onclick="zoomIn()" title="Zoom in">+</button>
+    </div>
+  </div>
+  <div class="canvas">
+    <div class="mermaid" id="diagram">%%{init: {&#x27;flowchart&#x27;: {&#x27;curve&#x27;: &#x27;linear&#x27;}}}%%
+graph LR
+  %% q14_promotion_effect.sql
+  subgraph sg_source [&quot;Sources&quot;]
+    direction LR
+    src_lineitem[(&quot;SRC: lineitem&quot;)]
+    src_part[(&quot;SRC: part&quot;)]
+  end
+  subgraph sg_target [&quot;Target tables&quot;]
+    direction LR
+    final_result[[&quot;FINAL: result&quot;]]
+  end
+  src_lineitem --&gt; final_result
+  src_part --&gt; final_result
+
+  classDef source fill:#1E3A8A,stroke:#3B82F6,color:#DBEAFE;
+  class src_lineitem,src_part source;
+  classDef target fill:#065F46,stroke:#3DDC97,color:#D1FAE5;
+  class final_result target;
+  classDef section fill:#16181D,stroke:#2A2D33,color:#8A8C93;
+  class sg_source,sg_target section;</div>
+  </div>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: { primaryColor: '#7C5CFF', primaryTextColor: '#E6E7EA', lineColor: '#7C5CFF' }
+    });
+    let zoom = 1;
+    const el = document.getElementById('diagram');
+    function apply() { el.style.transform = 'scale(' + zoom + ')'; }
+    function zoomIn() { zoom = Math.min(zoom + 0.15, 3); apply(); }
+    function zoomOut() { zoom = Math.max(zoom - 0.15, 0.4); apply(); }
+    function resetZoom() { zoom = 1; apply(); }
+  </script>
+</body>
+</html>

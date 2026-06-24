@@ -1,0 +1,28 @@
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+graph LR
+  %% q15_top_supplier.sql
+  subgraph sg_source ["Sources"]
+    direction LR
+    src_lineitem[("SRC: lineitem<br/>[l_shipdate >= CAST('1996-01-01' AS DATE)]<br/>[l_shipdate < CAST('1996-04-01' AS DATE)]")]
+    src_supplier[("SRC: supplier<br/>[s_suppkey = supplier_no]<br/>[total_revenue = (SELECT MAX(total_revenue) FROM revenue)]")]
+  end
+  subgraph sg_cte ["Intermediate (CTEs)"]
+    direction LR
+    cte_revenue("CTE: revenue")
+  end
+  subgraph sg_target ["Target tables"]
+    direction LR
+    final_result[["FINAL: result"]]
+  end
+  src_lineitem --> cte_revenue
+  src_supplier --> final_result
+  cte_revenue --> final_result
+
+  classDef source fill:#1E3A8A,stroke:#3B82F6,color:#DBEAFE;
+  class src_lineitem,src_supplier source;
+  classDef cte fill:#374151,stroke:#9CA3AF,color:#F3F4F6;
+  class cte_revenue cte;
+  classDef target fill:#065F46,stroke:#3DDC97,color:#D1FAE5;
+  class final_result target;
+  classDef section fill:#16181D,stroke:#2A2D33,color:#8A8C93;
+  class sg_source,sg_cte,sg_target section;

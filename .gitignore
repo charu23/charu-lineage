@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual envs
+venv/
+.venv/
+env/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code local config (private)
+.claude/
+
+# Raw SQL is gitignored by default — guards against accidentally committing
+# internal/proprietary pipelines. The public TPC-H benchmark queries in samples/
+# are whitelisted below as the canonical example inputs for the skill.
+*.sql
+!samples/*.sql
+
+# Lineage reports for the 22 TPC-H samples ship as the canonical example outputs.
+# Reports for any other SQL (user-generated via webapp or CLI) stay local.
+lineage/*/
+!lineage/q*/

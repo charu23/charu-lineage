@@ -1,0 +1,27 @@
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+graph LR
+  %% q07_volume_shipping.sql
+  subgraph sg_source ["Sources"]
+    direction LR
+    src_supplier[("SRC: supplier")]
+    src_lineitem[("SRC: lineitem")]
+    src_orders[("SRC: orders")]
+    src_customer[("SRC: customer")]
+    src_nation[("SRC: nation<br/>[s_nationkey = n1.n_nationkey]<br/>[c_nationkey = n2.n_nationkey]")]
+  end
+  subgraph sg_target ["Target tables"]
+    direction LR
+    final_result[["FINAL: result"]]
+  end
+  src_supplier --> final_result
+  src_lineitem --> final_result
+  src_orders --> final_result
+  src_customer --> final_result
+  src_nation --> final_result
+
+  classDef source fill:#1E3A8A,stroke:#3B82F6,color:#DBEAFE;
+  class src_supplier,src_lineitem,src_orders,src_customer,src_nation source;
+  classDef target fill:#065F46,stroke:#3DDC97,color:#D1FAE5;
+  class final_result target;
+  classDef section fill:#16181D,stroke:#2A2D33,color:#8A8C93;
+  class sg_source,sg_target section;
